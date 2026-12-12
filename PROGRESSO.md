@@ -72,3 +72,5 @@ Série "RPG Ninja" (leninjablog). m4a com transcrição embutida (metadado `lyri
 - parte-11 = v0.10; próxima = parte-12
 
 - Etapa 1 (base) entregue em parte-12: index.html, js/, data/cenas/cap1.json, PWA, save. Próxima: Etapa 2 (regras), parte-13
+
+- Etapa 2 (regras) em parte-13: regras.js, combate.js, ficha, testes. Próxima: Etapa 3 (narrativa), parte-14
