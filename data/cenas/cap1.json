@@ -1,0 +1,99 @@
+{
+ "inicio": {
+  "quem": "Mestre",
+  "texto": "Senta aí. Sou o Mestre, e hoje você vai jogar RPG quer queira, quer não. O que você quer ser?",
+  "fundo": "noite",
+  "opcoes": [
+   {
+    "t": "Ninja!",
+    "ir": "ninja"
+   },
+   {
+    "t": "Tá, me explica as classes",
+    "ir": "classes"
+   }
+  ]
+ },
+ "ninja": {
+  "quem": "Mestre",
+  "texto": "Não tem ninja. É fantasia medieval, porra. Escolhe uma classe de verdade.",
+  "fundo": "noite",
+  "opcoes": [
+   {
+    "t": "Me explica as classes",
+    "ir": "classes"
+   }
+  ]
+ },
+ "classes": {
+  "quem": "Mestre",
+  "texto": "Guerreiro bate, Ladino rouba, Mago faz mágica. Eu tenho um carinho especial por magos.",
+  "fundo": "noite",
+  "opcoes": [
+   {
+    "t": "Mago",
+    "ir": "nome",
+    "flag": "mago"
+   },
+   {
+    "t": "Guerreiro",
+    "ir": "insiste"
+   },
+   {
+    "t": "Ladino",
+    "ir": "insiste"
+   }
+  ]
+ },
+ "insiste": {
+  "quem": "Mestre",
+  "texto": "Ótima escolha. Péssima para esta história. Tenta de novo, com um cajado na mão.",
+  "fundo": "noite",
+  "opcoes": [
+   {
+    "t": "Tá bom, Mago",
+    "ir": "nome",
+    "flag": "mago"
+   }
+  ]
+ },
+ "nome": {
+  "quem": "Mestre",
+  "texto": "Nasce Thomélur, de Fodãogar, criado na Vila dos Bruxão Loko e armado com o temível Pauzinho da Magia.",
+  "fundo": "vila",
+  "opcoes": [
+   {
+    "t": "Ir para a vila",
+    "ir": "vila"
+   }
+  ]
+ },
+ "vila": {
+  "quem": "Joãodhel",
+  "texto": "Leve esta carta ao rei, nas mãos dele. Vai pela floresta ou pela estrada?",
+  "fundo": "vila",
+  "opcoes": [
+   {
+    "t": "Floresta",
+    "ir": "fim",
+    "flag": "rota_floresta"
+   },
+   {
+    "t": "Estrada",
+    "ir": "fim",
+    "flag": "rota_estrada"
+   }
+  ]
+ },
+ "fim": {
+  "quem": "Mestre",
+  "texto": "Fim da prévia. Dados, fichas e combate chegam na Etapa 2. Sua escolha está salva.",
+  "fundo": "noite",
+  "opcoes": [
+   {
+    "t": "Recomeçar",
+    "ir": "inicio"
+   }
+  ]
+ }
+}
