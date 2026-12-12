@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RPG NINJA — Plano Técnico v0.11</title>
+<style>
+:root{--bg:#2b2118;--pg:#f1e3bd;--ink:#2a1d10;--ac:#7b2d8e;--or:#c8641e;--ln:#b9a169}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif}
+header{background:linear-gradient(#3a2a1c,#2b2118);color:var(--pg);text-align:center;padding:22px 12px;border-bottom:4px solid var(--or)}
+header img{max-width:260px;width:60%;border-radius:8px;border:2px solid var(--ln)}h1{margin:10px 0 2px;font-size:1.7em;letter-spacing:1px}
+nav{position:sticky;top:0;background:#1d150e;display:flex;overflow-x:auto;gap:4px;padding:6px;z-index:5}
+nav a{color:var(--pg);text-decoration:none;padding:6px 10px;border-radius:14px;white-space:nowrap;font-size:.85em;background:#3a2a1c}
+main{max-width:900px;margin:auto;padding:10px}section{background:var(--pg);border:2px solid var(--ln);border-radius:10px;padding:14px;margin:14px 0;box-shadow:0 3px 0 #0006}
+h2{margin:0 0 8px;color:var(--ac);border-bottom:2px dashed var(--ln)}h3{margin:12px 0 4px;color:var(--or)}
+table{width:100%;border-collapse:collapse;font-size:.88em;display:block;overflow-x:auto}th,td{border:1px solid var(--ln);padding:4px 6px;text-align:left;vertical-align:top}th{background:#e3d09a}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.g figure{margin:0;background:#fff8;border:1px solid var(--ln);border-radius:6px;padding:4px;font-size:.75em;text-align:center}.g img{width:100%;border-radius:4px}
+.tag{display:inline-block;background:var(--ac);color:#fff;border-radius:10px;padding:0 8px;font-size:.75em}.ok{background:#2e7d32}.pd{background:#b26a00}
+pre{background:#2a1d10;color:#f1e3bd;padding:10px;border-radius:6px;overflow-x:auto;font-size:.8em}code{font-size:.9em}
+footer{text-align:center;color:var(--pg);padding:16px;font-size:.8em}
+</style></head><body>
+<header><img src="assets/ep01/capa_serie.jpg" alt="capa"><h1>RPG NINJA: A Saga de Thomélur</h1><div>Plano Técnico <b>v0.11</b> · base: Ep.1 “O Pauzinho da Magia” · Ep.2 “Adeus, Vila dos Bruxão!” · Ep.3 “O Morto Que Tá Vivo, Mas Não Muito” · atualizado a cada episódio</div></header>
+<nav><a href="#v">Visão</a><a href="#e">Elenco</a><a href="#r">Regras</a><a href="#c">Cenas</a><a href="#lib">Liberdade</a><a href="#h">História</a><a href="#t">Técnica</a><a href="#a">Assets</a><a href="#m">Roadmap</a><a href="#p">Pendências</a></nav>
+<main>
+<section id="v"><h2>1. Visão geral</h2>
+<p><b>Conceito:</b> RPG de mesa digital 2D onde o jogador é o “Ninja Negro” que, contra a vontade, vira um mago iniciante numa mesa comandada por um Mestre sarcástico e boca-suja. Humor ácido + humor negro, rolagem de d20 de verdade, escolhas com consequência.</p>
+<table><tr><th>Item</th><th>Definição</th></tr>
+<tr><td>Gênero</td><td>RPG narrativo por turnos (d20) · cenas estáticas animadas · mobile-first</td></tr>
+<tr><td>Plataforma</td><td>HTML5 Canvas + JS puro · PWA offline · GitHub Pages</td></tr>
+<tr><td>Zerável</td><td>Sim: 4 atos (um por país) + chefe final + 2 finais (Salvador / Destruidor) + final secreto</td></tr>
+<tr><td>Tom</td><td>Quebra da 4ª parede, Mestre vs. jogador. Toggle “Modo Família” troca palavrões por sons/bips</td></tr>
+<tr><td>Duração alvo</td><td>≈ 3–4 h (cresce com os episódios)</td></tr></table></section>
+
+<section id="e"><h2>2. Elenco (Ep.1)</h2>
+<table><tr><th>Personagem</th><th>Papel</th><th>Notas</th></tr>
+<tr><td><b>Mestre do Jogo</b></td><td>Narrador/árbitro</td><td>Impaciente; “Eu sou um mestre do jogo”. Voz do tutorial, rola dados ocultos, ama o Mago.</td></tr>
+<tr><td><b>Ninja Negro</b></td><td>Jogador (você)</td><td>Só quer ser ninja e matar orc. Reclama da enrolação (gag recorrente).</td></tr>
+<tr><td><b>Thomélur</b></td><td>Protagonista (Mago nv.1, de Fodãogar)</td><td>Nome escolhido após “Thomérlin”. Capuz roxo → trapo marrom de nv.1. Cajado: Pauzinho da Magia.</td></tr>
+<tr><td><b>Verme'ryn</b> (Ep.3–4)</td><td>Anão mercenário, 2º personagem jogável</td><td>Barba ruiva, grande machado, Força +4. Gag: confundido com o “Ninja Vermelho”.</td></tr>
+<tr><td><b>General Silas Kow</b> (Ep.5)</td><td>Braço direito do rei</td><td>Armadura dourada; desconfiado; conhece Joãodhel</td></tr>
+<tr><td><b>Mascarado / “Amarelito”</b> (Ep.5)</td><td>Estranho diplomata</td><td>Capa escura, máscara amarela; bom de lábia; nome real desconhecido</td></tr>
+<tr><td><b>O Engenheiro</b> (Ep.5)</td><td>3ª entidade</td><td>Criador do universo; origem de Cuzãorok</td></tr>
+<tr><td><b>Sr. Rozor</b> (Ep.6)</td><td>Dono da loja de armas</td><td>Ex-combatente de Fodãogar, enorme, bigode grosso; vende raridades</td></tr>
+<tr><td><b>Lorde Michael</b> (Ep.6)</td><td>Devedor de Rozor</td><td>Mora a nordeste; “sempre metido em coisa estranha”</td></tr>
+<tr><td><b>Bandidos</b> (Ep.6)</td><td>Inimigos</td><td>Machado e armadura de trapos; há um chefe e outros pela casa</td></tr>
+<tr><td><b>Mago Bandido</b> (Ep.7, 9)</td><td>Adversário do anão</td><td>Cabelo escuro, roupa de trapos; usa cajado, arco e fogo; derrotado no Ep.9</td></tr>
+<tr><td><b>O Ceifador</b> (Ep.7–8)</td><td>O Ceifador, uma das cinco entidades</td><td>Capuz preto e foice; papel a confirmar</td></tr>
+<tr><td><b>Espectro</b> (Ep.8)</td><td>Adversário no reino das almas</td><td>Capuz verde, costelas à mostra</td></tr>
+<tr><td><b>Chacal</b> (Ep.12)</td><td>Antagonista mascarado</td><td>Identidade e ligação com o “chefão” a confirmar</td></tr>
+<tr><td><b>Observador</b> (Ep.13)</td><td>Figura de capa e rosto coberto</td><td>Papel a confirmar</td></tr>
+<tr><td><b>Cavaleiro da lei</b> (Ep.12–13)</td><td>Autoridade de armadura</td><td>Nome a confirmar</td></tr>
+<tr><td>Guerreiro / Ladino</td><td>Classes não escolhidas</td><td>Viram NPCs/aliados (Guerreiro de armadura prata; Ladino de capuz marrom).</td></tr>
+<tr><td><b>Joãodhel</b> (Ep.2)</td><td>Tutor/pai adotivo, diretor da Universidade dos Magos e líder da Vila dos Bruxão Loko</td><td>Barba e capuz escuros; bate por amor; ensinou magia (e vícios). Esquiva sobre os pais de Thomélur. Voz mental via Amuleto Erudito.</td></tr><tr><td>Goblins (Ep.2)</td><td>Inimigos iniciais</td><td>Um de adaga (corpo a corpo) e um arqueiro. Frágeis, perigosos em bando.</td></tr><tr><td>Rei Timóteos Pinto</td><td>Destinatário da carta</td><td>Na Capital; só recebe em mãos. Segredo da carta = fio da trama.</td></tr><tr><td><b>Goblin Necromante</b> (Ep.3)</td><td>Mini-chefe misterioso</td><td>Cajado de caveira com olhos roxos, olhar vazio e cruel que lembra o de Joãodhel (pista da trama). Dissipa magia sem se mexer, invoca zumbis com gosma roxa e some em nuvem pestilenta.</td></tr><tr><td>Zumbi (Ep.3)</td><td>Inimigo resistente</td><td>Humano morto-vivo; muito mais PV que goblin; corre e arremessa.</td></tr><tr><td><b>Verme’ryn Barba Escarlate</b> (Ep.3)</td><td>Anão mercenário (2º personagem jogável proposto)</td><td>Machado; luta contra um Orc perto dos portões da Capital. Cenas paralelas à de Thomélur.</td></tr><tr><td>Orc (Ep.3)</td><td>Inimigo (o “orc” prometido no Ep.1)</td><td>Zomba do anão (“Nanico”).</td></tr><tr><td>Mago nv.20</td><td>Lenda / rival futuro</td><td>Dono do “Rasgador de Bunda de Dragões”.</td></tr></table></section>
+
+<section id="r"><h2>3. Regras extraídas do episódio</h2>
+<h3>Classes</h3><table><tr><th>Classe</th><th>Forte</th><th>Fraco</th></tr>
+<tr><td>Guerreiro</td><td>Força, armadura pesada, armas (espada longa, mangual, martelo de guerra, machado)</td><td>Furtividade, armadilhas</td></tr>
+<tr><td>Ladino</td><td>Roubo, detectar armadilhas, assassinato</td><td>Luta frente a frente</td></tr>
+<tr><td>Mago</td><td>Raios, gelo, fogo, ilusões</td><td>Começa frágil (nv.1)</td></tr></table>
+<h3>Ficha de Thomélur</h3><table><tr><th>FOR</th><th>DES</th><th>CON</th><th>INT</th><th>SAB</th><th>CAR</th><th>PV</th><th>CA</th></tr>
+<tr><td>13 (+2)</td><td>10 (+1)</td><td>11 (+1)</td><td>17 (+4)</td><td>16 (+4)</td><td>14 (+3)</td><td>6</td><td>11 (14 c/ Arm. Arcana)</td></tr></table>
+<p>PV = d6 (rolou 5) + mod. CON (1) = <b>6</b>. Proficiências: ataque com cajado e medicina. Nível 1: 3 truques + 2 magias nv.1. (Modificadores seguem o que aparece na tela da série.)</p>
+<table><tr><th>Magia</th><th>Tipo</th><th>Efeito</th></tr>
+<tr><td>Lança de Fogo</td><td>Truque</td><td>1d10 de dano</td></tr><tr><td>Mensagem</td><td>Truque</td><td>Telepatia com alvo escolhido</td></tr>
+<tr><td>Raio de Gelo</td><td>Truque</td><td>1d8 + congela 1 rodada</td></tr>
+<tr><td>Curar Ferimentos</td><td>Nv.1</td><td>Cura até 1d8 (si ou outro)</td></tr><tr><td>Armadura Arcana</td><td>Nv.1</td><td>CA 11 → 14 (inimigo precisa tirar &gt;14 no d20)</td></tr></table>
+<p><b>Núcleo de regras:</b> ataque = d20 + mod. vs CA do alvo · dano por dado da magia/arma · 0 PV = derrota (game over com piada do Mestre).</p></section>
+
+<section id="c"><h2>4. Roteiro jogável do Ep.1 (Prólogo)</h2>
+<table><tr><th>#</th><th>Cena</th><th>Mecânica</th><th>Fonte</th></tr>
+<tr><td>1</td><td>Abertura: TV “Le Ninja” + Mestre</td><td>Intro pulável</td><td>0:00</td></tr>
+<tr><td>2</td><td>Mapa: escolha de classe (3 pergaminhos)</td><td>Escolha; tentar “Ninja” = bloqueado c/ bronca (gag)</td><td>0:11</td></tr>
+<tr><td>3</td><td>Demos: Guerreiro, Ladino, Mago (cenário batalha/taverna/vila)</td><td>Cada demo é mini-cena; jogador pode “escolher” cedo e ser interrompido</td><td>0:52</td></tr>
+<tr><td>4</td><td>Decisão final + nome</td><td>Campo de texto (padrão Thomélur; “Thomérlin” = gag)</td><td>2:58</td></tr>
+<tr><td>5</td><td>Ficha gerada</td><td>Revela atributos, proficiências</td><td>3:35</td></tr>
+<tr><td>6</td><td>Rolar d6 para PV</td><td>Dado animado; resultado vira PV (seed salvo)</td><td>3:47</td></tr>
+<tr><td>7</td><td>Truques e magias nv.1</td><td>Tela de grimório</td><td>4:07</td></tr>
+<tr><td>8</td><td>Escolha do país</td><td>Cuzãorock · Fodãogar · Zueiran · Fuckmor (“Foda-se” = secreto)</td><td>5:03</td></tr>
+<tr><td>9</td><td>Reveal: roupa de trapo + Pauzinho da Magia</td><td>Equipa item; comparação c/ Rasgador nv.20</td><td>5:19</td></tr>
+<tr><td>10</td><td>Gancho: “quero matar orc”</td><td>Fim do prólogo → Ato 1 (Ep.2+)</td><td>5:44</td></tr></table></section>
+
+<section id="r2"><h2>3b. Regras novas (Ep.2)</h2>
+<table><tr><th>Regra</th><th>Valor</th></tr>
+<tr><td>Teste de perícia</td><td>d20 + mod. do atributo vs dificuldade (CD): fácil 10 · média 15 · difícil 20</td></tr>
+<tr><td>Viagem pela floresta</td><td>6 rodadas, CD 15, +4 SAB (equivale a d20 &gt; 11). Falha = encontro (rolou 9 → 2 goblins)</td></tr>
+<tr><td>Acerto</td><td>Inimigo acerta se d20 ≥ CA. Thomélur sem magia: CA 10–11 · com Armadura Arcana: 14</td></tr>
+<tr><td>Armadura Arcana</td><td>Gasta a ação do turno (não ataca)</td></tr>
+<tr><td>Ataque de cajado</td><td>d20 (14 acertou) → dano d6 (rolou 5 = goblin morto)</td></tr>
+<tr><td>Lança de Fogo</td><td>d20 p/ acertar (18) → d10 (rolou 7). Não queima o conjurador</td></tr>
+<tr><td>Dano recebido</td><td>Flecha: 4. PV 6 → <b>2/6</b> + ferida no ombro (debuff até curar)</td></tr>
+<tr><td>Ação interrompida</td><td>Declarar magia não garante: se o inimigo age antes, a magia falha (Raio de Gelo ficou em espera)</td></tr>
+<tr><td>Amuleto Erudito</td><td>Ação “lembrar”: Joãodhel dá dica sobre o monstro/situação. Se nunca estudou: sem dica</td></tr>
+<tr><td>Fuga</td><td>Sempre permitida como opção em combate</td></tr>
+<tr><td>Decepção de Joãodhel</td><td>Medidor de humor: ideal = 5 goblins sem arranhão (hoje 2 mortos, 1 ferida). Só efeito cômico/final</td></tr></table>
+<p><b>Itens iniciais:</b> mapa de Fodãogar · bolsa com 100 PO · carta do Rei · Amuleto Erudito · Pauzinho da Magia.</p></section>
+<section id="r3"><h2>3c. Regras novas (Ep.3)</h2>
+<table><tr><th>Regra</th><th>Valor</th></tr>
+<tr><td>XP e nível</td><td>Ep.2: +100 XP · Ep.3 (3 goblins): +150 XP → 250 XP. Nível 2 com 300 XP (faltam 50)</td></tr>
+<tr><td>Saque</td><td>Cada corpo tem loot próprio: adaga velha + 16 PO · arco ornamentado + flechas + 19 PO · 29 PO · 32 PO. Congelado e quebrado = loot perdido</td></tr>
+<tr><td>Ouro</td><td>100 inicial + 16 + 19 + 29 + 32 = <b>196 PO</b> (só pegou moedas)</td></tr>
+<tr><td>Peso</td><td>Jogador escolhe o que carrega (“não tô afim de carregar peso”). Arco e adagas podem ser vendidos na Capital</td></tr>
+<tr><td>Ataque de oportunidade</td><td>Inimigo em choque/paralisado/de costas: ataque grátis sem risco</td></tr>
+<tr><td>Falha crítica (1)</td><td>Goblin arqueiro acertou o aliado. 1 nos dados do inimigo = erro cômico</td></tr>
+<tr><td>Raio de Gelo</td><td>d8 (rolou 2) · 1 alvo · congela; um alvo congelado + Lança de Fogo = estilhaça (efeito de combo)</td></tr>
+<tr><td>Magias limitadas</td><td>Cargas por descanso: na série acabaram após 2 a 3 usos (“já que acabou as magias”). Adotado: <b>3 cargas</b> de magia por descanso</td></tr>
+<tr><td>Descanso</td><td>Recupera PV/magia. Teste d20 &gt;12 para dormir em paz (ninguém de guarda); local fechado ajuda. Falha = encontro. Rolou 18</td></tr>
+<tr><td>Zumbi</td><td>Acertar: d20 ≥ 7 · acerta Thomélur com 12 (CA base 11) · dano 3+1 = 4. Lança d10=7 e cajado d6=6 não bastaram</td></tr>
+<tr><td>Magia dissipada</td><td>Necromante anula o Raio de Gelo sem agir; Amuleto Erudito não ajuda em monstros não estudados</td></tr>
+<tr><td>Viagem</td><td>Rodadas da floresta: ok · ok · falha · falha (4: 3 goblins) · falha (5: necromante) · 6ª pendente</td></tr></table></section>
+<section id="r4"><h2>3d. Regras novas (Ep.4)</h2>
+<table><tr><th>Regra</th><th>Valor</th></tr>
+<tr><td>Turnos</td><td>Estrita: agir fora da vez não vale. Fuga bem-sucedida contra inimigo lerdo rende ação extra</td></tr>
+<tr><td>Zumbi</td><td>Thomélur acerta com 7+; Zumbi acerta com 11+</td></tr>
+<tr><td>Crítico</td><td>20 natural: agarrão + mutilação (5 de dano, perde a mão esquerda)</td></tr>
+<tr><td>Golpe na cabeça</td><td>Ataque mirado com a ponta do cajado: 9+, mata sem rolar dano (rolou 16)</td></tr>
+<tr><td>Curar Ferimentos</td><td>d8 (rolou 5), limitado ao PV máximo</td></tr>
+<tr><td>Cauterizar</td><td>Gasta o resto da magia para aquecer o cajado; estanca o sangramento, não devolve o membro</td></tr>
+<tr><td>Nível 2</td><td>+50 XP → 300. PV +d6 + CON (6+1=7): máximo 13. Escolhe 1 magia nv.1 para usar 2× (Curar)</td></tr>
+<tr><td>Capital</td><td>6ª rodada: 11+ (rolou 17). Sucesso alto = chega sem ser notado: ignorar, emboscar ou ajudar</td></tr>
+<tr><td>Verme'ryn</td><td>+4 de Força no ataque (d20 17); grande machado d12 (rolou 8). Combo: gelo (d8=8) + machado decepa</td></tr>
+</table>
+<p><b>Mutilação no jogo (proposta):</b> sem a mão esquerda, não usa item enquanto segura o cajado. Saídas livres: gancho, prótese rúnica, mão de zumbi (humor negro, com efeitos colaterais) ou seguir maneta com bônus de Intimidação. No Modo Família, o corte não aparece.</p></section>
+<section id="r5"><h2>3e. Regras e mundo (Ep.5)</h2>
+<table><tr><th>Item</th><th>Detalhe</th></tr>
+<tr><td>Curar em aliado</td><td>Usado 2× no Verme'ryn (as 2 cargas do nv.2); a 1ª cura parte, a 2ª completa</td></tr>
+<tr><td>Medicina</td><td>Proficiência permite examinar: descobre que o anão só dorme</td></tr>
+<tr><td>Sono do Verme'ryn</td><td>Apaga sem motivo (linhagem). No jogo: evento aleatório; acordar é impossível, esperar passa o tempo</td></tr>
+<tr><td>Persuasão</td><td>Amarelito: d20 &gt;7 convence o general (valor rolado não é dito)</td></tr>
+<tr><td>Selo real</td><td>Carta com selo verídico abre portas; selo falso = prisão (proposta)</td></tr>
+<tr><td>O Engenheiro</td><td>3ª entidade; projetou o universo. O mijo ácido dele tornou Cuzãorok um deserto</td></tr>
+<tr><td>Cuzãorok</td><td>Terra sem rei, de rejeitados: orcs, necromantes, bárbaros; sobrevive o mais forte</td></tr>
+</table></section>
+<section id="r6"><h2>3f. Economia e cidade (Ep.6)</h2>
+<table><tr><th>Item</th><th>Detalhe</th></tr>
+<tr><td>Contrato do rei</td><td>1000 PO: 500 adiantadas, 500 na volta. Ouro: 196 + 500 = 696 PO</td></tr>
+<tr><td>Desconto do general</td><td>Loja do Sr. Rozor: 2.500 PO → 500 PO + um favor</td></tr>
+<tr><td>Proteção de Cu'Zin</td><td>Item do anão, muito útil contra magia (proposta: +2 em testes contra magia)</td></tr>
+<tr><td>Cajado do Mago Alcoólico</td><td>Item de mago, efeito não revelado (proposta: +1 no dano, 1 natural = soluço que troca o alvo)</td></tr>
+<tr><td>Percepção</td><td>CD 10+ (&gt;9); rolou 18: nota os machados de cabo rosa ligados a Rozor</td></tr>
+<tr><td>Lança de Fogo</td><td>Rolou 3: bandido bloqueia com o machado, dano leve</td></tr>
+<tr><td>Capital</td><td>O nome é “Capital de Fodãogar”. Mapa urbano navegável: portões, loja, casa do Lorde (nordeste)</td></tr>
+</table></section>
+<section id="r8"><h2>3g. Entidades e pós-morte (Ep.8, lido na tela)</h2>
+<table><tr><th>Item</th><th>Detalhe</th></tr>
+<tr><td>Cinco entidades</td><td>O Caos, O Ceifador, O Engenheiro, O Juiz e A Obstetra</td></tr>
+<tr><td>O Enigma das Almas</td><td>Desafio apresentado pelo Ceifador</td></tr>
+<tr><td>Formas</td><td>Gladiador, Espectro e Alma (cartela em três níveis)</td></tr>
+<tr><td>Verme'ryn</td><td>22 de HP na tela; luta com grande machado; há aviso de bônus em uma rolagem</td></tr>
+<tr><td>No jogo (proposta)</td><td>Ao cair, o herói vai ao reino das almas: duelo ou charada para voltar. Gladiador → Espectro → Alma a cada derrota</td></tr>
+</table></section>
+<section id="r9"><h2>3h. Ficha e habilidades (Ep.9, lido na tela)</h2>
+<p><b>Substitui as “3 cargas” adotadas no Ep.3:</b> agora cada magia tem seus próprios usos por descanso.</p><table><tr><th>Item</th><th>Valor</th></tr>
+<tr><td>Thomélur</td><td>Nível 2 · 300 XP · 13 HP · Constituição +1</td></tr>
+<tr><td>Verme'ryn</td><td>Nível 2 · 317 XP · 33 HP · Constituição +3</td></tr>
+<tr><td>Truques (1× cada)</td><td>Raio de Gelo, Flecha de Fogo (a “Lança de Fogo”), Mensagem</td></tr>
+<tr><td>Magias nv.1</td><td>Curar Ferimentos 2×, Armadura Arcana 2×, Enfeitiçar 1×</td></tr>
+<tr><td>Magias nv.2</td><td>Enfraquecimento e Imobilizar (usos não legíveis)</td></tr>
+<tr><td>Outras cartelas de magia</td><td>Escudo Coletivo, Projétil Mágico, Lâmina Arcana (escolha feita não identificada)</td></tr>
+<tr><td>Cartelas de guerreiro (atribuídas ao Verme'ryn)</td><td>Percepção, Corte Violento, Sede de Sangue</td></tr>
+</table></section>
+<section id="c2"><h2>4b. Roteiro jogável do Ep.2 (Ato 1 – parte 1)</h2>
+<table><tr><th>#</th><th>Cena</th><th>Mecânica livre</th><th>Fonte</th></tr>
+<tr><td>1</td><td>Origem: Fodãogar → Vila dos Bruxão Loko; Universidade dos Magos</td><td>Escolher/ler o passado (flashback jogável)</td><td>0:10</td></tr>
+<tr><td>2</td><td>Joãodhel e a infância (pais desconhecidos)</td><td>Perguntar pelos pais: ele foge do assunto (flag <code>pais_misterio</code>)</td><td>0:28</td></tr>
+<tr><td>3</td><td>Missão: carta ao rei, sozinho</td><td>Aceitar, recusar, abrir a carta, ir ao “puteiro” (gag)</td><td>1:04</td></tr>
+<tr><td>4</td><td>Itens: mapa, 100 PO, carta, Amuleto</td><td>Inventário inicial; amuleto = ação “lembrar”</td><td>1:50</td></tr>
+<tr><td>5</td><td>Escolha de rota: floresta (longa, menos risco) × estrada (rápida, perigosa, passa pelo vilarejo)</td><td>Nada obriga a seguir o conselho</td><td>2:21</td></tr>
+<tr><td>6</td><td>Travessia: 6 rodadas de d20</td><td>3 primeiras: ok, ok, falha</td><td>3:04</td></tr>
+<tr><td>7</td><td>Encontro: 2 goblins</td><td>Lutar, fugir, negociar, usar magia (turnos)</td><td>4:11</td></tr>
+<tr><td>8</td><td>Combate: Armadura Arcana → cajado mata o 1º → flecha fere → Lança de Fogo mata o arqueiro</td><td>Cada ação por d20; PV final 2/6</td><td>4:46</td></tr>
+<tr><td>9</td><td>Gancho: ferido, metade do caminho</td><td>Próximo: curar (Curar Ferimentos 1d8) e seguir</td><td>7:39</td></tr></table></section>
+<section id="c3"><h2>4b2. Roteiro jogável do Ep.3 (Ato 1 – parte 2)</h2>
+<table><tr><th>#</th><th>Cena</th><th>Mecânica livre</th><th>Fonte</th></tr>
+<tr><td>1</td><td>Manhã: ferida tratada, +100 XP</td><td>Descanso recuperou PV e magias</td><td>0:12</td></tr>
+<tr><td>2</td><td>Saque dos goblins mortos</td><td>Revistar, pegar ouro/arco/adaga, ignorar, enterrar…</td><td>0:29</td></tr>
+<tr><td>3</td><td>Rodada 4: d20 &gt;11 → 4, falha</td><td>3 goblins (2 adaga + arqueiro)</td><td>1:26</td></tr>
+<tr><td>4</td><td>Combate: arqueiro erra e mata o aliado; Raio de Gelo + Lança estilhaçam o 2º; paulada mata o 3º</td><td>Ataques de oportunidade; +150 XP</td><td>2:14</td></tr>
+<tr><td>5</td><td>Pós-luta: saque (29 PO, 32 PO, arco)</td><td>Escolha de peso</td><td>3:39</td></tr>
+<tr><td>6</td><td>Acampamento: d20 &gt;12 para descansar</td><td>Escolher local; 18 = dormiu</td><td>4:07</td></tr>
+<tr><td>7</td><td>Rodada 5: d20 &gt;11 → 4, falha → Goblin Necromante</td><td>Amuleto: nada. Raio de Gelo dissipado</td><td>5:04</td></tr>
+<tr><td>8</td><td>Invocação: gosma roxa, vegetação apodrece, Zumbi surge; Necromante some</td><td>Lança de Fogo no Necromante falha (ele some)</td><td>6:41</td></tr>
+<tr><td>9</td><td>Luta com o Zumbi: Lança arranca o braço; zumbi ainda de pé; acerta 4 de dano</td><td>Cajado 17 + d6 6 não mata; fim das magias</td><td>7:45</td></tr>
+<tr><td>10</td><td>Cena paralela: anão Verme’ryn × Orc nos portões da Capital</td><td>Troca de personagem jogável (proposta)</td><td>9:10</td></tr></table>
+<p><b>Gancho:</b> zumbi ainda de pé, Thomélur sem magia ofensiva, PV baixo. Pista: o olhar do Necromante lembra Joãodhel.</p></section>
+<section id="c4"><h2>4b3. Roteiro jogável do Ep.4 (Ato 1 – parte 3)</h2>
+<table><tr><th>#</th><th>Cena</th><th>Liberdade do jogador</th><th>Tempo</th></tr>
+<tr><td>1</td><td>Recapitulação; PV 2/6, Zumbi de pé</td><td>Planejar antes do turno</td><td>0:12</td></tr>
+<tr><td>2</td><td>Zumbi erra; Thomélur recua e tropeça</td><td>Fugir, esconder, curar</td><td>2:05</td></tr>
+<tr><td>3</td><td>Curar Ferimentos: PV cheio</td><td>Usar magia ou item</td><td>2:51</td></tr>
+<tr><td>4</td><td>Crítico: o Zumbi arranca a mão esquerda</td><td>Teste para reduzir a perda (proposta)</td><td>3:39</td></tr>
+<tr><td>5</td><td>Cajado na cabeça: vitória</td><td>Mirar cabeça, pernas ou empurrar</td><td>4:56</td></tr>
+<tr><td>6</td><td>Cauterização, curativo e desmaio</td><td>Fogo, torniquete ou pedir ajuda pelo Amuleto</td><td>5:56</td></tr>
+<tr><td>7</td><td>Amanhece: magias voltam, nível 2</td><td>Escolher a magia</td><td>6:43</td></tr>
+<tr><td>8</td><td>Chegada à Capital (d20=17)</td><td>Rota furtiva ou direta</td><td>8:04</td></tr>
+<tr><td>9</td><td>Verme'ryn × Orc: Raio de Gelo</td><td>Ignorar, ajudar, negociar ou saquear</td><td>8:30</td></tr>
+<tr><td>10</td><td>Verme'ryn (jogável) decepa o Orc e desaba</td><td>Controlar o anão</td><td>9:21</td></tr>
+</table>
+<figure style="margin:8px 0"><img src="assets/ep04/zumbi_mordida.png" alt="O crítico" style="max-width:100%"><figcaption>O crítico</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep04/thomelur_sem_mao.png" alt="Nova aparência de Thomélur" style="max-width:100%"><figcaption>Nova aparência de Thomélur</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep04/vermeryn_x_orc.png" alt="Portões da Capital" style="max-width:100%"><figcaption>Portões da Capital</figcaption></figure>
+<p><b>Gancho:</b> Verme'ryn gravemente ferido; a ajuda pode ter chegado tarde. Thomélur está com magia para salvá-lo (decisão do jogador, com consequência).</p></section>
+<section id="c5"><h2>4b4. Roteiro jogável do Ep.5 (Ato 1 – parte 4)</h2>
+<table><tr><th>#</th><th>Cena</th><th>Liberdade do jogador</th><th>Tempo</th></tr>
+<tr><td>1</td><td>Curar o anão caído (2×)</td><td>Curar, examinar, saquear ou abandonar</td><td>0:22</td></tr>
+<tr><td>2</td><td>Acordar o Verme'ryn</td><td>Gritar, cutucar, esperar ou seguir sozinho</td><td>1:27</td></tr>
+<tr><td>3</td><td>Despertar desconfiado</td><td>Acalmar, cobrar gratidão ou lutar</td><td>2:23</td></tr>
+<tr><td>4</td><td>Estrada e lenda do Engenheiro</td><td>Perguntar ou calar (libera o códex)</td><td>3:52</td></tr>
+<tr><td>5</td><td>Portões da Capital</td><td>Conversar, subornar, mentir, escalar o muro</td><td>5:36</td></tr>
+<tr><td>6</td><td>O mascarado intervém (d20 &gt;7)</td><td>Aceitar a ajuda ou desconfiar</td><td>6:49</td></tr>
+<tr><td>7</td><td>Revelação: o rei desapareceu</td><td>Aceitar a investigação (gancho do Ato 1)</td><td>7:40</td></tr>
+</table>
+<figure style="margin:8px 0"><img src="assets/ep05/capital_muros.png" alt="A Capital" style="max-width:100%"><figcaption>A Capital</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep05/general_silas.png" alt="General Silas Kow" style="max-width:100%"><figcaption>General Silas Kow</figcaption></figure>
+<p><b>Gancho:</b> o rei Timóteos Pinto sumiu e a carta não tem destinatário. Quem a lê: Thomélur, o general ou ninguém?</p></section>
+<section id="c6"><h2>4b5. Roteiro jogável do Ep.6 (Ato 1 – parte 5)</h2>
+<table><tr><th>#</th><th>Cena</th><th>Liberdade do jogador</th><th>Tempo</th></tr>
+<tr><td>1</td><td>Missão do General: achar o rei em Cuzãorok</td><td>Negociar pagamento, aceitar ou recusar</td><td>0:21</td></tr>
+<tr><td>2</td><td>Explorar a Capital</td><td>Andar livre pelo mapa</td><td>1:34</td></tr>
+<tr><td>3</td><td>Porta da loja do Sr. Rozor</td><td>Bater (mão ou cajado), chamar, arrombar</td><td>3:08</td></tr>
+<tr><td>4</td><td>Negociação e teste de percepção</td><td>Pechinchar, perguntar, furtar (com risco)</td><td>4:15</td></tr>
+<tr><td>5</td><td>Favor: cobrar o Lorde Michael</td><td>Conversar, intimidar, usar força</td><td>6:29</td></tr>
+<tr><td>6</td><td>Casa arrombada: bandidos atrás de um baú</td><td>Fingir ser o apoio, atacar, sair e chamar a guarda</td><td>7:19</td></tr>
+<tr><td>7</td><td>Thomélur ataca; combate começa</td><td>Lutar, render-se, dividir o saque</td><td>8:36</td></tr>
+</table>
+<figure style="margin:8px 0"><img src="assets/ep06/mapa_capital.png" alt="Mapa da Capital" style="max-width:100%"><figcaption>Mapa da Capital</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep06/sr_rozor.png" alt="Sr. Rozor" style="max-width:100%"><figcaption>Sr. Rozor</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep06/bandido.png" alt="Bandido na casa do Lorde" style="max-width:100%"><figcaption>Bandido na casa do Lorde</figcaption></figure>
+<p><b>Gancho:</b> combate na casa do Lorde Michael. Onde está o Lorde, o que há no baú e quem é o “chefe”?</p></section>
+<section id="c7"><h2>4b6. Roteiro jogável do Ep.7 (provisório: só imagem)</h2>
+<p><em>Sem transcrição: falas, rolagens e nomes não são conhecidos. Revisar quando houver o texto.</em></p>
+<table><tr><th>#</th><th>O que se vê</th><th>Liberdade do jogador (proposta)</th><th>Tempo aprox.</th></tr>
+<tr><td>1</td><td>Thomélur luta com o bandido na casa</td><td>Atacar, fugir, usar o cenário</td><td>0:15</td></tr>
+<tr><td>2</td><td>Bandido é congelado e golpeado; o gelo quebra</td><td>Combo gelo + cajado</td><td>4:05</td></tr>
+<tr><td>3</td><td>Painel mostra Thomélur com 2 de HP</td><td>Curar, recuar ou arriscar</td><td>5:05</td></tr>
+<tr><td>4</td><td>Fogo na adega</td><td>Usar fogo contra o inimigo; risco de incêndio</td><td>6:00</td></tr>
+<tr><td>5</td><td>Verme'ryn encontra um inimigo de cajado</td><td>Atacar, negociar ou contornar</td><td>7:00</td></tr>
+<tr><td>6</td><td>Verme'ryn cai, é erguido no ar, levanta e cai de novo</td><td>Testes de resistência; Thomélur pode socorrer</td><td>7:40</td></tr>
+<tr><td>7</td><td>Uma figura com foice (a Morte) surge com Verme'ryn</td><td>Barganhar, desafiar ou aceitar (define o destino do anão)</td><td>10:15</td></tr>
+</table>
+<figure style="margin:8px 0"><img src="assets/ep07/bandido_congelado.png" alt="Bandido congelado" style="max-width:100%"><figcaption>Bandido congelado</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep07/feiticeiro_cajado.png" alt="Mago Bandido" style="max-width:100%"><figcaption>Mago Bandido</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep07/a_morte.png" alt="O Ceifador" style="max-width:100%"><figcaption>O Ceifador</figcaption></figure>
+<p><b>Gancho:</b> destino de Verme'ryn em aberto.</p></section>
+<section id="c8"><h2>4b7. Roteiro jogável do Ep.8 (provisório: só imagem)</h2>
+<p><em>Sem transcrição: falas, regras exatas e resultados não são conhecidos.</em></p>
+<table><tr><th>#</th><th>O que se vê</th><th>Liberdade do jogador (proposta)</th><th>Tempo aprox.</th></tr>
+<tr><td>1</td><td>Apresentação das cinco entidades</td><td>Códex desbloqueável</td><td>0:10</td></tr>
+<tr><td>2</td><td>Verme'ryn diante do Ceifador; Enigma das Almas</td><td>Aceitar, barganhar, enrolar</td><td>1:30</td></tr>
+<tr><td>3</td><td>Reino das almas: o Espectro</td><td>Falar, investigar ou atacar</td><td>5:20</td></tr>
+<tr><td>4</td><td>Verme'ryn recupera o machado</td><td>Armar-se ou seguir desarmado</td><td>7:20</td></tr>
+<tr><td>5</td><td>Duelo com o Espectro, com várias rolagens</td><td>Golpes, esquiva, usar o cenário</td><td>7:40</td></tr>
+<tr><td>6</td><td>Volta ao Ceifador, que propõe uma charada</td><td>Responder por texto livre</td><td>13:45</td></tr>
+</table>
+<figure style="margin:8px 0"><img src="assets/ep08/cinco_entidades.png" alt="As entidades" style="max-width:100%"><figcaption>As entidades</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep08/espectro.png" alt="O Espectro" style="max-width:100%"><figcaption>O Espectro</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep08/charada_final.png" alt="A charada do Ceifador" style="max-width:100%"><figcaption>A charada do Ceifador</figcaption></figure>
+<p><b>Charada:</b> algo que cai em pé, corre deitado e vai embora nadando. Resposta proposta (a clássica): <b>a chuva</b>. <b>Gancho:</b> a resposta do anão.</p></section>
+<section id="c9"><h2>4b8. Roteiro jogável do Ep.9 (provisório: só imagem)</h2>
+<table><tr><th>#</th><th>O que se vê</th><th>Liberdade do jogador (proposta)</th><th>Tempo aprox.</th></tr>
+<tr><td>1</td><td>Recapitulação</td><td>Resumo pulável</td><td>0:00</td></tr>
+<tr><td>2</td><td>Verme'ryn volta e se levanta</td><td>Fingir de morto e emboscar</td><td>1:45</td></tr>
+<tr><td>3</td><td>Duelo com o Mago Bandido (arco, fogo)</td><td>Avançar, esquivar, atacar à distância</td><td>3:30</td></tr>
+<tr><td>4</td><td>Thomélur sai da adega e sobe</td><td>Ajudar, saquear ou curar</td><td>5:40</td></tr>
+<tr><td>5</td><td>Mago Bandido é derrotado</td><td>Matar, render ou interrogar</td><td>7:30</td></tr>
+<tr><td>6</td><td>XP, nível 2 e novas habilidades</td><td>Escolher magias e manobras</td><td>8:20</td></tr>
+<tr><td>7</td><td>De volta ao corredor</td><td>Procurar o baú e o Lorde Michael</td><td>12:20</td></tr>
+</table>
+<figure style="margin:8px 0"><img src="assets/ep09/golpe_final.png" alt="Fim do Mago Bandido" style="max-width:100%"><figcaption>Fim do Mago Bandido</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep09/lista_magias.png" alt="Lista de magias" style="max-width:100%"><figcaption>Lista de magias</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep09/vermeryn_hp33.png" alt="HP do Verme'ryn" style="max-width:100%"><figcaption>HP do Verme'ryn</figcaption></figure>
+<p><b>Gancho:</b> baú, chefe e Lorde Michael ainda sem resposta.</p></section>
+<section id="c10"><h2>Ep.10: Os Inquilinos (original do jogo)</h2><table><tr><th>Cena</th><th>O que acontece</th><th>Liberdade</th><th>XP</th></tr><tr><td>O andar de cima</td><td>Passos no teto: três bandidos esvaziam os quartos do Lorde Michael.</td><td>Emboscar, blefar ser o apoio ou expulsar na conversa</td><td>300</td></tr><tr><td>Corredor armado</td><td>Verme'ryn pisa numa tábua solta e quase perde a barba para um virote.</td><td>Teste de percepção; desarmar ou usar contra os bandidos</td><td>121</td></tr><tr><td>O baú que morde</td><td>O baú tão procurado é um mímico e já comeu o último que tentou abrir.</td><td>Alimentar, imobilizar, congelar ou convencer</td><td>400</td></tr><tr><td>O bilhete</td><td>Dentro do mímico há um bilhete: alguém chamado “Chefão” vem buscar a encomenda hoje.</td><td>Fugir, saquear ou esperar o Chefão</td><td>0</td></tr></table></section>
+<section id="c11"><h2>4c11. Ep.11: O Livro e o Cintaralho (só imagem, revisar)</h2>
+<table><tr><th>O que se vê</th><th>Liberdade do jogador (proposta)</th></tr>
+<tr><td>Saque na casa do Lorde</td><td>Escolher o que carregar (peso)</td></tr>
+<tr><td>XP e nível 3; loot: escudo quebrado, espada bastarda, poções, “Cajado Lixo de Noob”, ouro</td><td>Equipar, guardar ou vender</td></tr>
+<tr><td>Estante com livro e símbolo; cartela da Vila dos Bruxão Loko</td><td>Investigar ou ignorar</td></tr>
+<tr><td>Machado de mão única, Machado do Inquisidor, besta pesada</td><td>Trocar de arma</td></tr>
+<tr><td>Chegada do chefão; cartela de Carisma</td><td>Conversar, blefar ou lutar</td></tr>
+</table>
+<img src="assets/ep11/xp_nivel3.png" alt="xp nivel3" style="max-width:48%;margin:1%"><img src="assets/ep11/saque_espada_escudo.png" alt="saque espada escudo" style="max-width:48%;margin:1%"><img src="assets/ep11/saque_pocoes_cajado.png" alt="saque pocoes cajado" style="max-width:48%;margin:1%"><img src="assets/ep11/livro_e_simbolo.png" alt="livro e simbolo" style="max-width:48%;margin:1%"><img src="assets/ep11/machado_inquisidor.png" alt="machado inquisidor" style="max-width:48%;margin:1%"><img src="assets/ep11/besta_pesada.png" alt="besta pesada" style="max-width:48%;margin:1%"><img src="assets/ep11/carisma.png" alt="carisma" style="max-width:48%;margin:1%"></section>
+<section id="c12"><h2>4c12. Ep.12: O Chacal (só imagem, revisar)</h2>
+<table><tr><th>O que se vê</th><th>Liberdade do jogador (proposta)</th></tr>
+<tr><td>Confronto na sala com o mascarado</td><td>Negociar ou atacar</td></tr>
+<tr><td>Luta na adega com gelo e força</td><td>Combos e posicionamento</td></tr>
+<tr><td>Máscara em destaque (o Chacal)</td><td>Ler o códex</td></tr>
+<tr><td>Imobilizar no inimigo; Verme'ryn ataca</td><td>Controle + dano</td></tr>
+<tr><td>Um cavaleiro de armadura aparece</td><td>Fugir, falar ou lutar</td></tr>
+</table>
+<img src="assets/ep12/duelo_na_sala.png" alt="duelo na sala" style="max-width:48%;margin:1%"><img src="assets/ep12/gelo_na_adega.png" alt="gelo na adega" style="max-width:48%;margin:1%"><img src="assets/ep12/mascara_chacal.png" alt="mascara chacal" style="max-width:48%;margin:1%"><img src="assets/ep12/imobilizar_em_uso.png" alt="imobilizar em uso" style="max-width:48%;margin:1%"><img src="assets/ep12/chacal_caido.png" alt="chacal caido" style="max-width:48%;margin:1%"><img src="assets/ep12/cavaleiro_chega.png" alt="cavaleiro chega" style="max-width:48%;margin:1%"></section>
+<section id="c13"><h2>4c13. Ep.13: O Observador (só imagem, revisar)</h2>
+<table><tr><th>O que se vê</th><th>Liberdade do jogador (proposta)</th></tr>
+<tr><td>Verme'ryn ferido no olho (cicatriz)</td><td>Tratar o ferimento</td></tr>
+<tr><td>Cavaleiro: confronto com a “lei”</td><td>Obedecer, subornar ou resistir</td></tr>
+<tr><td>Machado “A Chupada Vigorante”</td><td>Arma com efeito próprio</td></tr>
+<tr><td>Joãodhel e o Observador</td><td>Perguntar, pedir ajuda ou desconfiar</td></tr>
+<tr><td>Na estrada: novo visual, golem de pedra e batata</td><td>Escolher rota e companheiros</td></tr>
+</table>
+<img src="assets/ep13/vermeryn_cicatriz.png" alt="vermeryn cicatriz" style="max-width:48%;margin:1%"><img src="assets/ep13/eu_sou_a_lei.png" alt="eu sou a lei" style="max-width:48%;margin:1%"><img src="assets/ep13/chupada_vigorante.png" alt="chupada vigorante" style="max-width:48%;margin:1%"><img src="assets/ep13/joaodhel_na_adega.png" alt="joaodhel na adega" style="max-width:48%;margin:1%"><img src="assets/ep13/observador.png" alt="observador" style="max-width:48%;margin:1%"><img src="assets/ep13/golem_batata.png" alt="golem batata" style="max-width:48%;margin:1%"><img src="assets/ep13/vermeryn_novo.png" alt="vermeryn novo" style="max-width:48%;margin:1%"></section>
+<section id="lib"><h2>4c. Liberdade total (pilar do jogo)</h2>
+<p>É um RPG: o jogo <b>nunca diz “não pode”, diz “rola o d20”</b>. Estrutura para isso:</p>
+<table><tr><th>Sistema</th><th>Como funciona</th></tr>
+<tr><td>Ação livre</td><td>Caixa de texto “O que você faz?” + atalhos. Parser local (verbo + alvo + item) converte em teste (atributo, CD). Sem entender: o Mestre debocha e pede para reformular</td></tr>
+<tr><td>Mestre IA (opcional)</td><td>Modo avançado: o usuário cola sua chave de API e um Mestre-LLM narra e decide CD/consequência; fora disso roda 100% offline</td></tr>
+<tr><td>Mundo aberto em nós</td><td>Mapa de Fodãogar com locais visitáveis em qualquer ordem (Vila, floresta, estrada, Vilarejo, Capital); viajar = rodadas de d20</td></tr>
+<tr><td>Missão sem trilho</td><td>Carta: entregar, abrir, vender, queimar, ignorar. Cada opção muda flags e finais</td></tr>
+<tr><td>Combate livre</td><td>Menu + texto livre (ex.: “cravo o cajado no chão e corro”); criatividade dá bônus de +1 a +3 pelo Mestre</td></tr>
+<tr><td>Consequência persistente</td><td>Flags guardam mortes, dívidas, reputação, ferimentos; NPCs lembram</td></tr>
+<tr><td>Classe aberta</td><td>Mago é o início; multiclasse/segredo “Ninja Negro” desbloqueável (piada do Ep.1)</td></tr>
+<tr><td>Descanso e saque livres</td><td>Onde dormir, o que carregar, quem enterrar; cada escolha tem teste e custo (peso, risco, tempo)</td></tr><tr><td>Cenas paralelas</td><td>Alternar personagem (Thomélur / Verme’ryn) por capítulo; histórias se cruzam na Capital</td></tr><tr><td>Falhas divertidas</td><td>Tirar 1 = falha crítica cômica; 20 = sucesso crítico épico</td></tr></table></section>
+<section id="h"><h2>5. História expandida (proposta)</h2>
+<p><b>Gancho do Ep.2:</b> Joãodhel confia a Thomélur uma carta secreta ao rei (o velho esconde o passado dos pais do garoto). <b>Premissa:</b> o Mestre “perdeu” os dados originais do mundo; Thomélur precisa recuperá-los atravessando os 4 países e, de quebra, merecer o <i>Rasgador de Bunda de Dragões</i>.</p>
+<table><tr><th>Ato</th><th>País</th><th>Tema / piada</th><th>Chefe</th></tr>
+<tr><td>1</td><td>Fodãogar</td><td>Vila dos Bruxão Loko → floresta/estrada → Capital (entregar a carta ao Rei Timóteos Pinto); goblins, bandidos, orcs</td><td>Chefe Orc (a definir)</td></tr>
+<tr><td>2</td><td>Zueiran</td><td>Reino da zoeira; ilusões e armadilhas (Ladino aliado)</td><td>Rei Trambiqueiro</td></tr>
+<tr><td>3</td><td>Cuzãorock</td><td>Terra do metal pesado; Guerreiro aliado</td><td>Barão Riff</td></tr>
+<tr><td>4</td><td>Fuckmor</td><td>Fortaleza final</td><td>Mago nv.20 corrompido</td></tr>
+<tr><td>—</td><td>Trama (Ep.3)</td><td>Goblin Necromante com olhar de Joãodhel: segredo ligado à carta e aos pais de Thomélur (proposta)</td><td>Necromante</td></tr><tr><td>Secreto</td><td>Foda-se</td><td>“Os outros países”: fase bônus absurda</td><td>O Próprio Mestre</td></tr></table>
+<p><b>Finais:</b> <span class="tag ok">Salvador</span> protege as vilas · <span class="tag pd">Destruidor</span> queima tudo (humor negro; escolha vem da fala “salvador ou destruidor do mundo”) · <span class="tag">Secreto</span> vence o Mestre. Nomes de chefes são propostas minhas, ajustáveis conforme os próximos episódios.</p></section>
+
+<section id="t"><h2>6. Arquitetura técnica</h2>
+<pre>index.html · manifest.json · sw.js (PWA)
+js/ engine.js (loop 60fps) · scenes.js (máquina de estados) · dialog.js (typewriter, filas, "Mestre")
+    dice.js (d4–d20, RNG com seed) · rules.js (CA, ataque, dano, magias) · ui.js (pergaminhos, botões touch)
+    save.js (localStorage, 3 slots) · audio.js (Web Audio, mute) · i18n.js (PT-BR, Modo Família)
+data/ regras.json · episodios/ep01.json (cenas + falas) · inimigos.json (a partir do Ep.2)
+assets/ epNN/*.png · audio/ (sfx livres)</pre>
+<table><tr><th>Módulo</th><th>Decisão</th></tr>
+<tr><td>Estado</td><td>FSM: TÍTULO → CRIAÇÃO → CENA → COMBATE → GAMEOVER/FINAL</td></tr>
+<tr><td>Dados</td><td>Tudo em JSON; cenas são listas de passos {fundo, personagem, fala, escolha, efeito}</td></tr>
+<tr><td>Combate</td><td>Turnos: iniciativa d20+DES → ação (truque/magia/item/fugir) → resolução → fala do Mestre</td></tr>
+<tr><td>Dados 3D?</td><td>Não: d20 animado em sprite (leve no celular)</td></tr>
+<tr><td>Save</td><td>Ficha, cena atual, escolhas (flags) e seed; exportar/importar JSON</td></tr>
+<tr><td>Desempenho</td><td>Imagens ≤ 1280px, lazy-load por ato, sem libs externas</td></tr>
+<tr><td>Testes</td><td>Rodar dados 10k vezes (distribuição) e validar JSON de cenas ao abrir</td></tr></table></section>
+
+<section id="a"><h2>7. Assets extraídos (PNG)</h2>
+<div class="g">
+<figure><img src="assets/ep01/capa_serie.jpg">capa_serie · logo/tela título</figure>
+<figure><img src="assets/ep01/mestre_intro.png">mestre_intro · Mestre</figure>
+<figure><img src="assets/ep01/ninja_negro.png">ninja_negro · jogador</figure>
+<figure><img src="assets/ep01/classe_guerreiro.png">classe_guerreiro</figure>
+<figure><img src="assets/ep01/classe_ladino.png">classe_ladino</figure>
+<figure><img src="assets/ep01/classe_mago.png">classe_mago</figure>
+<figure><img src="assets/ep01/thomelur_final.png">thomelur_final · sprite nv.1</figure>
+<figure><img src="assets/ep01/mapa_europa.png">mapa_europa · fundo menu</figure>
+<figure><img src="assets/ep01/mapa_paises.png">mapa_paises · seleção</figure>
+<figure><img src="assets/ep01/mapa_fodaogar.png">mapa_fodaogar</figure>
+<figure><img src="assets/ep01/cenario_batalha.png">cenario_batalha</figure>
+<figure><img src="assets/ep01/cenario_taverna.png">cenario_taverna</figure>
+<figure><img src="assets/ep01/cenario_vila.png">cenario_vila</figure>
+<figure><img src="assets/ep01/cenario_vila_em_chamas.png">cenario_vila_em_chamas</figure>
+<figure><img src="assets/ep01/ficha_atributos.png">ficha_atributos · modelo de UI</figure>
+<figure><img src="assets/ep01/ficha_magias.png">ficha_magias · modelo de UI</figure>
+<figure><img src="assets/ep01/fx_raio.png">fx_raio</figure><figure><img src="assets/ep01/fx_gelo.png">fx_gelo</figure><figure><img src="assets/ep01/fx_fogo.png">fx_fogo</figure>
+<figure><img src="assets/ep02/mapa_vila_bruxao.png">mapa_vila_bruxao</figure><figure><img src="assets/ep02/joaodhel_thomelur.png">joaodhel_thomelur</figure><figure><img src="assets/ep02/cena_vila_despedida.png">cena_vila_despedida</figure><figure><img src="assets/ep02/itens_iniciais.png">itens_iniciais (bolsa, carta, amuleto, mapa)</figure><figure><img src="assets/ep02/mapa_rotas.png">mapa_rotas (floresta × estrada)</figure><figure><img src="assets/ep02/floresta_rodadas.png">floresta_rodadas · barra de 6 testes</figure><figure><img src="assets/ep02/dado_d20.png">dado_d20 · UI de dado</figure><figure><img src="assets/ep02/card_goblins.png">card_goblins · bestiário</figure><figure><img src="assets/ep02/duelo_floresta.png">duelo_floresta · arena de combate</figure><figure><img src="assets/ep02/floresta_pos_luta.png">floresta_pos_luta</figure><figure><img src="assets/ep03/card_goblins_x3.png">card_goblins_x3</figure><figure><img src="assets/ep03/card_goblin_necromante.png">card_goblin_necromante</figure><figure><img src="assets/ep03/invocacao_gosma.png">invocacao_gosma</figure><figure><img src="assets/ep03/zumbi.png">zumbi</figure><figure><img src="assets/ep03/anao_vermeryn_vs_orc.png">anao_vermeryn_vs_orc</figure><figure><img src="assets/ep03/loot_arco_ouro.png">loot_arco_ouro (UI de saque)</figure><figure><img src="assets/ep03/barra_rodadas_falhas.png">barra_rodadas_falhas</figure><figure><img src="assets/ep03/fx_gelo_goblin.png">fx_gelo_goblin</figure><figure><img src="assets/ep03/fx_fogo_gelo.png">fx_fogo_gelo (combo)</figure><figure><img src="assets/ep03/floresta_noite.png">floresta_noite (acampamento)</figure><figure><img src="assets/ep01/item_pauzinho.png">item_pauzinho</figure><figure><img src="assets/ep01/item_rasgador.png">item_rasgador</figure></div>
+<p>Origem: frames do vídeo 144p (ampliados 3×, ficam suaves). São <b>referência e protótipo</b>; para a versão final, recortar com fundo transparente ou redesenhar no mesmo estilo (pergaminhos + personagens cartoon de capuz).</p><h3>Ep.4</h3>
+<figure style="margin:8px 0"><img src="assets/ep04/cura_ferimentos.png" alt="cura ferimentos" style="max-width:100%"><figcaption>cura ferimentos</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep04/floresta_noite.png" alt="floresta noite" style="max-width:100%"><figcaption>floresta noite</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep04/mapa_rota_capital.png" alt="mapa rota capital" style="max-width:100%"><figcaption>mapa rota capital</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep04/orc_congelado.png" alt="orc congelado" style="max-width:100%"><figcaption>orc congelado</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep04/vermeryn_vitoria.png" alt="vermeryn vitoria" style="max-width:100%"><figcaption>vermeryn vitoria</figcaption></figure>
+<h3>Ep.5</h3>
+<figure style="margin:8px 0"><img src="assets/ep05/vermeryn_dormindo.png" alt="vermeryn dormindo" style="max-width:100%"><figcaption>vermeryn dormindo</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep05/engenheiro.png" alt="engenheiro" style="max-width:100%"><figcaption>engenheiro</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep05/cuzaorok_povos.png" alt="cuzaorok povos" style="max-width:100%"><figcaption>cuzaorok povos</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep05/general_e_guardas.png" alt="general e guardas" style="max-width:100%"><figcaption>general e guardas</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep05/amarelito.png" alt="amarelito" style="max-width:100%"><figcaption>amarelito</figcaption></figure>
+<h3>Ep.6</h3>
+<figure style="margin:8px 0"><img src="assets/ep06/loja_fachada.png" alt="loja fachada" style="max-width:100%"><figcaption>loja fachada</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep06/porta_rozor.png" alt="porta rozor" style="max-width:100%"><figcaption>porta rozor</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep06/machados_cabo_rosa.png" alt="machados cabo rosa" style="max-width:100%"><figcaption>machados cabo rosa</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep06/porta_arrombada.png" alt="porta arrombada" style="max-width:100%"><figcaption>porta arrombada</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep06/sala_do_lorde.png" alt="sala do lorde" style="max-width:100%"><figcaption>sala do lorde</figcaption></figure>
+<h3>Ep.7</h3>
+<figure style="margin:8px 0"><img src="assets/ep07/thomelur_hp2.png" alt="thomelur hp2" style="max-width:100%"><figcaption>thomelur hp2</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep07/adega_em_chamas.png" alt="adega em chamas" style="max-width:100%"><figcaption>adega em chamas</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep07/vermeryn_levitado.png" alt="vermeryn levitado" style="max-width:100%"><figcaption>vermeryn levitado</figcaption></figure>
+<h3>Ep.8</h3>
+<figure style="margin:8px 0"><img src="assets/ep08/enigma_das_almas.png" alt="enigma das almas" style="max-width:100%"><figcaption>enigma das almas</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep08/carta_gladiador.png" alt="carta gladiador" style="max-width:100%"><figcaption>carta gladiador</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep08/hierarquia_almas.png" alt="hierarquia almas" style="max-width:100%"><figcaption>hierarquia almas</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep08/machado.png" alt="machado" style="max-width:100%"><figcaption>machado</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep08/luta_espectro.png" alt="luta espectro" style="max-width:100%"><figcaption>luta espectro</figcaption></figure>
+<h3>Ep.9</h3>
+<figure style="margin:8px 0"><img src="assets/ep09/mago_bandido_arco.png" alt="mago bandido arco" style="max-width:100%"><figcaption>mago bandido arco</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep09/mago_bandido_fogo.png" alt="mago bandido fogo" style="max-width:100%"><figcaption>mago bandido fogo</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep09/thomelur_na_adega.png" alt="thomelur na adega" style="max-width:100%"><figcaption>thomelur na adega</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep09/xp_nivel2.png" alt="xp nivel2" style="max-width:100%"><figcaption>xp nivel2</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep09/imobilizar.png" alt="imobilizar" style="max-width:100%"><figcaption>imobilizar</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep09/opcoes_magia.png" alt="opcoes magia" style="max-width:100%"><figcaption>opcoes magia</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep09/percepcao.png" alt="percepcao" style="max-width:100%"><figcaption>percepcao</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep09/sede_de_sangue.png" alt="sede de sangue" style="max-width:100%"><figcaption>sede de sangue</figcaption></figure>
+<figure style="margin:8px 0"><img src="assets/ep09/corte_violento.png" alt="corte violento" style="max-width:100%"><figcaption>corte violento</figcaption></figure>
+</section>
+
+<section id="m"><h2>8. Roadmap</h2>
+<table><tr><th>Marco</th><th>Entrega</th><th>Status</th></tr>
+<tr><td>M-1</td><td>Plano v0.1 (Ep.1), v0.2 (Ep.2), v0.3 (Ep.3)</td><td><span class="tag ok">feito</span></td></tr>
+<tr><td>M-1b</td><td>Plano v0.4 (Ep.4)</td><td><span class="tag ok">feito</span></td></tr>
+<tr><td>M-1c</td><td>Plano v0.5 (Ep.5)</td><td><span class="tag ok">feito</span></td></tr>
+<tr><td>M-1d</td><td>Plano v0.6 (Ep.6)</td><td><span class="tag ok">feito</span></td></tr>
+<tr><td>M-1e</td><td>Plano v0.7 (Ep.7, só imagem)</td><td><span class="tag pd">revisar</span></td></tr>
+<tr><td>M-1f</td><td>Plano v0.8 (Ep.8, só imagem)</td><td><span class="tag pd">revisar</span></td></tr>
+<tr><td>M-1g</td><td>Plano v0.9 (Ep.9, só imagem)</td><td><span class="tag pd">revisar</span></td></tr>
+<tr><td>M-1h</td><td>Plano v0.10 (Eps.11–13)</td><td><span class="tag pd">revisar</span></td></tr>
+<tr><td>Produção</td><td>Ver ETAPAS_PRODUCAO.md</td><td><span class="tag pd">próximo</span></td></tr>
+<tr><td>M0</td><td>Esqueleto Canvas + PWA + Pages</td><td><span class="tag pd">aguardando eps</span></td></tr>
+<tr><td>M1</td><td>Prólogo jogável (criação de Thomélur)</td><td><span class="tag pd">próximo</span></td></tr>
+<tr><td>M2</td><td>Sistema de dados/combate</td><td><span class="tag pd">Ep.2+</span></td></tr>
+<tr><td>M3–M6</td><td>Atos 1 a 4</td><td><span class="tag pd">Ep.2+</span></td></tr>
+<tr><td>M7</td><td>Finais + secreto + polimento</td><td><span class="tag pd">futuro</span></td></tr></table></section>
+
+<section id="p"><h2>9. Pendências / riscos</h2>
+<ul><li>Confirmar autorização para usar as artes do canal <b>leninjablog</b> (a permissão anterior era de outros canais).</li>
+<li>Ep.3: cargas de magia (série mostra 2 a 3 por descanso) e PV após o descanso não ficam claros; adotado 3 cargas e PV cheio (6) ao descansar.</li><li>Verme’ryn como 2º personagem jogável é proposta minha: confirmar nos próximos episódios.</li><li>Regras do Ep.2 têm inconsistências do Mestre (ex.: acertos com CA 14): adotei “d20 ≥ CA”; ajustar se os próximos episódios mostrarem outra regra.</li><li>O Amuleto aparece com um logo de marca real na tela (piada): no jogo usar ícone próprio.</li><li>Personagens extraídos vêm com cenário; precisam de recorte.</li>
+<li>Palavrões: manter Modo Família e classificação etária no site.</li>
+<li>Ep.4: PV pós-nível (13) supõe descanso completo, mas o descanso não teve teste; no jogo, dormir ferido cura tudo e o evento é roteirizado.</li><li>Ep.4: “magia nv.1 2×” conflita com as 3 cargas adotadas. Proposta: nv.2 = 3 cargas gerais + 1 extra da magia escolhida.</li><li>Ep.4: turnos e ordem dos acertos variam na série; o jogo usa iniciativa fixa.</li><li>Ep.5: faltam as outras duas entidades e o papel do Amarelito.</li><li>Ep.6: a série não mostra o pagamento dos 500 PO nem a entrega dos itens; no jogo, a compra só conclui após o favor.</li><li><b>Ep.7 sem transcrição:</b> confirmar falas, rolagens, nome do inimigo de cajado, de quem são os 22 de HP no painel, o baú, o Lorde Michael e se Verme'ryn morre.</li><li><b>Ep.8 sem transcrição:</b> confirmar regras do Enigma das Almas, sentido das três formas, desfecho do duelo e a resposta da charada.</li><li>Os 22 de HP do Ep.7 devem ser do Verme'ryn (repete no Ep.8).</li><li><b>Ep.9 sem transcrição:</b> confirmar magias e manobras escolhidas, usos das magias nv.2 e como o Verme'ryn voltou (resposta da charada).</li><li>Ep.10 é invenção própria. Eps.11–13 sem transcrição: nomes, falas e desfechos a confirmar.</li></ul></section>
+</main><footer>RPG NINJA · plano v0.11 · feito com a Claude</footer></body></html>

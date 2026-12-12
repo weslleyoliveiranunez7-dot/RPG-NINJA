@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RPG Ninja: A Saga de Thomélur</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#141d1a">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#141d1a;color:#2b1d10;font:17px/1.5 Georgia,serif;height:100dvh;display:flex;flex-direction:column;max-width:640px;margin:auto;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom)}
+canvas{width:100%;aspect-ratio:16/9;image-rendering:pixelated;border:3px solid #6b4a24}
+#rolo{flex:1;overflow:auto;background:#e8d5a8;border:3px solid #6b4a24;border-radius:4px;margin:8px 0;padding:14px}
+h2{font-size:1.1rem;margin-bottom:6px}
+button{display:block;width:100%;margin-top:10px;padding:12px;font:inherit;text-align:left;background:#7a2e1d;color:#fbefd0;border:0;border-radius:4px}
+button:focus-visible{outline:3px solid #2b1d10}
+</style></head><body>
+<canvas id="tela" width="320" height="180" role="img" aria-label="Cena do jogo"></canvas>
+<main id="rolo" aria-live="polite"></main>
+<script type="module" src="js/jogo.js"></script></body></html>
