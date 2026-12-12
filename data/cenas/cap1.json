@@ -75,25 +75,80 @@
   "opcoes": [
    {
     "t": "Floresta",
-    "ir": "fim",
+    "ir": "floresta",
     "flag": "rota_floresta"
    },
    {
     "t": "Estrada",
-    "ir": "fim",
+    "ir": "estrada",
     "flag": "rota_estrada"
    }
   ]
  },
  "fim": {
   "quem": "Mestre",
-  "texto": "Fim da prévia. Dados, fichas e combate chegam na Etapa 2. Sua escolha está salva.",
-  "fundo": "noite",
+  "texto": "Você sobreviveu. Descansou, recuperou vida e magias. A história continua na Etapa 3.",
+  "fundo": "vila",
+  "descanso": true,
   "opcoes": [
    {
     "t": "Recomeçar",
     "ir": "inicio"
    }
   ]
+ },
+ "floresta": {
+  "quem": "Mestre",
+  "texto": "Na floresta, dois goblins de adaga e um arqueiro saem do mato.",
+  "fundo": "noite",
+  "combate": {
+   "inimigos": [
+    {
+     "nome": "Goblin 1",
+     "pv": 5,
+     "ca": 11,
+     "bonus": 2,
+     "dado": 3,
+     "xp": 25
+    },
+    {
+     "nome": "Goblin 2",
+     "pv": 5,
+     "ca": 11,
+     "bonus": 2,
+     "dado": 3,
+     "xp": 25
+    },
+    {
+     "nome": "Arqueiro",
+     "pv": 7,
+     "ca": 11,
+     "bonus": 2,
+     "dado": 4,
+     "xp": 25
+    }
+   ],
+   "vence": "fim"
+  },
+  "opcoes": []
+ },
+ "estrada": {
+  "quem": "Mestre",
+  "texto": "Na estrada, um arqueiro goblin cobra pedágio em flechas.",
+  "fundo": "noite",
+  "combate": {
+   "inimigos": [
+    {
+     "nome": "Arqueiro",
+     "pv": 7,
+     "ca": 11,
+     "bonus": 2,
+     "dado": 4,
+     "xp": 25
+    }
+   ],
+   "vence": "fim"
+  },
+  "opcoes": []
  }
 }
